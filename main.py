@@ -1,8 +1,4 @@
-#### Imports et définition des variables globales
-
 FILENAME = "listes.csv"
-
-#### Fonctions secondaires
 
 def read_data(filename):
     """retourne le contenu du fichier <filename>
@@ -13,39 +9,57 @@ def read_data(filename):
     Returns:
         list: le contenu du fichier (1 list par ligne)
     """
-    l = []
-    return l
+    
+    f = open(filename, "r")
+    lines = f.readlines()
+    f.close()
+    data = []
+    for line in lines:
+        line = line.strip()
+        if line:
+            l = [int(x) for x in line.split(";")]
+        else:
+            l = []
+        data.append(l)
+    return data
+    
 
-def get_list_k(data, k):
-    l = []
-    return l
+def get_list_k(data, k): 
+    return data[k]
 
 def get_first(l):
-    return None
+    return l[0]
 
 def get_last(l):
-    return None
+    return l[-1]
 
 def get_max(l):
-    return None
+    s = l[0]
+    for i in range (len(l)):
+        if l[i] > s:
+            s = l[i]
+    return s
 
 def get_min(l):
-    return None
+    m = l[0]
+    for i in range (len(l)):
+        if l[i] < m:
+            m = l[i]
+    return m
 
 def get_sum(l):
-    return None
+    return sum(l)
 
 
 #### Fonction principale
 
 
 def main():
-    pass
-    # data = read_data(FILENAME)
-    # for i, l in enumerate(data):
-    #     print(i, l)
-    # k = 37
-    # print(k, get_list_k(data, 37))
+    data = read_data(FILENAME)
+    for i, l in enumerate(data):
+         print(i, l)
+    k = 37
+    print(k, get_list_k(data, 37))
 
 
 if __name__ == "__main__":
